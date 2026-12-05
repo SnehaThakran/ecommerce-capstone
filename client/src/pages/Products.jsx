@@ -37,9 +37,10 @@ export default function Products() {
   }, []);
 
   useEffect(() => {
-    setLoading(true);
     api
-      .get('/products', { params: { keyword: search, category, minPrice, maxPrice, sort, inStock, page, limit: 8 } })
+      .get('/products', {
+        params: { keyword: search, category, minPrice, maxPrice, sort, inStock, page, limit: 8 },
+      })
       .then((r) => {
         setProducts(r.data.products);
         setMeta({ page: r.data.page, pages: r.data.pages, total: r.data.total });
@@ -60,14 +61,23 @@ export default function Products() {
       <h1 className="mb-4 text-2xl font-bold">Products</h1>
 
       <form
-        onSubmit={(e) => { e.preventDefault(); update({ keyword: keyword.trim() }); }}
+        onSubmit={(e) => {
+          e.preventDefault();
+          update({ keyword: keyword.trim() });
+        }}
         className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-6"
       >
-        <input className={`${field} lg:col-span-2`} placeholder="Search products..." value={keyword}
-          onChange={(e) => setKeyword(e.target.value)} />
+        <input
+          className={`${field} lg:col-span-2`}
+          placeholder="Search products..."
+          value={keyword}
+          onChange={(e) => setKeyword(e.target.value)}
+        />
         <select className={field} value={category} onChange={(e) => update({ category: e.target.value })}>
           <option value="">All categories</option>
-          {categories.map((c) => <option key={c._id} value={c._id}>{c.name}</option>)}
+          {categories.map((c) => (
+            <option key={c._id} value={c._id}>{c.name}</option>
+          ))}
         </select>
         <select className={field} value={sort} onChange={(e) => update({ sort: e.target.value })}>
           <option value="">Newest</option>
@@ -75,17 +85,36 @@ export default function Products() {
           <option value="price_desc">Price: high to low</option>
           <option value="name_asc">Name A-Z</option>
         </select>
-        <input className={field} type="number" min="0" placeholder="Min price" value={minPrice}
-          onChange={(e) => update({ minPrice: e.target.value })} />
-        <input className={field} type="number" min="0" placeholder="Max price" value={maxPrice}
-          onChange={(e) => update({ maxPrice: e.target.value })} />
+        <input
+          className={field}
+          type="number"
+          min="0"
+          placeholder="Min price"
+          value={minPrice}
+          onChange={(e) => update({ minPrice: e.target.value })}
+        />
+        <input
+          className={field}
+          type="number"
+          min="0"
+          placeholder="Max price"
+          value={maxPrice}
+          onChange={(e) => update({ maxPrice: e.target.value })}
+        />
         <label className="flex items-center gap-2 text-sm">
-          <input type="checkbox" checked={inStock === 'true'}
-            onChange={(e) => update({ inStock: e.target.checked ? 'true' : '' })} />
+          <input
+            type="checkbox"
+            checked={inStock === 'true'}
+            onChange={(e) => update({ inStock: e.target.checked ? 'true' : '' })}
+          />
           In stock only
         </label>
-        <button className="rounded bg-indigo-600 px-4 py-2 text-sm text-white hover:bg-indigo-700">Search</button>
-        <button type="button" onClick={clear} className="rounded border bg-white px-4 py-2 text-sm">Clear filters</button>
+        <button className="rounded bg-indigo-600 px-4 py-2 text-sm text-white hover:bg-indigo-700">
+          Search
+        </button>
+        <button type="button" onClick={clear} className="rounded border bg-white px-4 py-2 text-sm">
+          Clear filters
+        </button>
       </form>
 
       {loading ? (
@@ -96,7 +125,9 @@ export default function Products() {
         <>
           <p className="mb-3 text-sm text-gray-500">{meta.total} products found</p>
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
-            {products.map((p) => <ProductCard key={p._id} product={p} />)}
+            {products.map((p) => (
+              <ProductCard key={p._id} product={p} />
+            ))}
           </div>
           <Pagination page={meta.page} pages={meta.pages} onChange={(p) => update({ page: p })} />
         </>

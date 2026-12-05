@@ -18,15 +18,21 @@ export default function ProductDetails() {
   const [busy, setBusy] = useState(false);
 
   useEffect(() => {
-    setLoading(true);
-    api.get(`/products/${id}`)
+    api
+      .get(`/products/${id}`)
       .then((r) => setProduct(r.data.product))
       .catch(() => setProduct(null))
       .finally(() => setLoading(false));
   }, [id]);
 
   if (loading) return <Loader />;
-  if (!product) return <EmptyState message="Product not found."><Link to="/products" className="text-indigo-600">Back to products</Link></EmptyState>;
+  if (!product) {
+    return (
+      <EmptyState message="Product not found.">
+        <Link to="/products" className="text-indigo-600">Back to products</Link>
+      </EmptyState>
+    );
+  }
 
   const out = product.stock < 1;
   const isCustomer = user?.role === 'customer';
@@ -71,8 +77,13 @@ export default function ProductDetails() {
         {product.images?.length > 1 && (
           <div className="mt-2 flex gap-2">
             {product.images.map((src, i) => (
-              <img key={src} src={src} alt="" onClick={() => setImg(i)}
-                className={`h-16 w-16 cursor-pointer rounded object-cover ${i === img ? 'ring-2 ring-indigo-600' : ''}`} />
+              <img
+                key={src}
+                src={src}
+                alt=""
+                onClick={() => setImg(i)}
+                className={`h-16 w-16 cursor-pointer rounded object-cover ${i === img ? 'ring-2 ring-indigo-600' : ''}`}
+              />
             ))}
           </div>
         )}
@@ -90,20 +101,34 @@ export default function ProductDetails() {
         {product.variants?.length > 0 && (
           <label className="mt-4 block text-sm">
             Variant
-            <select className="mt-1 block rounded border bg-white px-3 py-2" value={variantIdx}
-              onChange={(e) => setVariantIdx(Number(e.target.value))}>
-              {product.variants.map((v, i) => <option key={i} value={i}>{v.size} / {v.color}</option>)}
+            <select
+              className="mt-1 block rounded border bg-white px-3 py-2"
+              value={variantIdx}
+              onChange={(e) => setVariantIdx(Number(e.target.value))}
+            >
+              {product.variants.map((v, i) => (
+                <option key={i} value={i}>{v.size} / {v.color}</option>
+              ))}
             </select>
           </label>
         )}
 
         {(!user || isCustomer) && (
           <div className="mt-6 flex flex-wrap items-center gap-3">
-            <input type="number" min="1" max={product.stock} value={qty} disabled={out}
+            <input
+              type="number"
+              min="1"
+              max={product.stock}
+              value={qty}
+              disabled={out}
               onChange={(e) => setQty(Math.max(1, Number(e.target.value) || 1))}
-              className="w-20 rounded border bg-white px-3 py-2" />
-            <button onClick={addToCart} disabled={out || busy}
-              className="rounded bg-indigo-600 px-6 py-2 text-white hover:bg-indigo-700 disabled:opacity-50">
+              className="w-20 rounded border bg-white px-3 py-2"
+            />
+            <button
+              onClick={addToCart}
+              disabled={out || busy}
+              className="rounded bg-indigo-600 px-6 py-2 text-white hover:bg-indigo-700 disabled:opacity-50"
+            >
               Add to cart
             </button>
             <button onClick={addToWishlist} className="rounded border bg-white px-6 py-2 hover:bg-gray-50">
