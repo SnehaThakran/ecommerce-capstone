@@ -13,7 +13,7 @@ export default function Navbar() {
     navigate('/');
   };
 
-  const link = 'block px-3 py-2 text-sm text-gray-700 hover:text-indigo-600';
+  const link = 'block whitespace-nowrap px-3 py-2 text-sm text-gray-700 hover:text-indigo-600';
 
   return (
     <nav className="relative border-b bg-white">
