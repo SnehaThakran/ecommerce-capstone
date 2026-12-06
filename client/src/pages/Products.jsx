@@ -54,77 +54,71 @@ export default function Products() {
     setParams({});
   };
 
-  const field = 'rounded border bg-white px-3 py-2 text-sm';
+  const field =
+    'w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100';
 
   return (
     <div>
-      <h1 className="mb-4 text-2xl font-bold">Products</h1>
+      <div className="mb-6 rounded-3xl bg-gradient-to-r from-indigo-600 to-fuchsia-600 px-8 py-8 text-white shadow-lg">
+        <h1 className="text-3xl font-black">All products</h1>
+        <p className="mt-1 text-indigo-100">Find exactly what you are looking for.</p>
+      </div>
 
       <form
         onSubmit={(e) => {
           e.preventDefault();
           update({ keyword: keyword.trim() });
         }}
-        className="mb-6 grid gap-3 sm:grid-cols-2 lg:grid-cols-6"
+        className="mb-8 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-gray-100"
       >
-        <input
-          className={`${field} lg:col-span-2`}
-          placeholder="Search products..."
-          value={keyword}
-          onChange={(e) => setKeyword(e.target.value)}
-        />
-        <select className={field} value={category} onChange={(e) => update({ category: e.target.value })}>
-          <option value="">All categories</option>
-          {categories.map((c) => (
-            <option key={c._id} value={c._id}>{c.name}</option>
-          ))}
-        </select>
-        <select className={field} value={sort} onChange={(e) => update({ sort: e.target.value })}>
-          <option value="">Newest</option>
-          <option value="price_asc">Price: low to high</option>
-          <option value="price_desc">Price: high to low</option>
-          <option value="name_asc">Name A-Z</option>
-        </select>
-        <input
-          className={field}
-          type="number"
-          min="0"
-          placeholder="Min price"
-          value={minPrice}
-          onChange={(e) => update({ minPrice: e.target.value })}
-        />
-        <input
-          className={field}
-          type="number"
-          min="0"
-          placeholder="Max price"
-          value={maxPrice}
-          onChange={(e) => update({ maxPrice: e.target.value })}
-        />
-        <label className="flex items-center gap-2 text-sm">
-          <input
-            type="checkbox"
-            checked={inStock === 'true'}
-            onChange={(e) => update({ inStock: e.target.checked ? 'true' : '' })}
-          />
-          In stock only
-        </label>
-        <button className="rounded bg-indigo-600 px-4 py-2 text-sm text-white hover:bg-indigo-700">
-          Search
-        </button>
-        <button type="button" onClick={clear} className="rounded border bg-white px-4 py-2 text-sm">
-          Clear filters
-        </button>
+        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
+          <input className={`${field} lg:col-span-2`} placeholder="🔍  Search products..." value={keyword}
+            onChange={(e) => setKeyword(e.target.value)} />
+          <select className={field} value={category} onChange={(e) => update({ category: e.target.value })}>
+            <option value="">All categories</option>
+            {categories.map((c) => <option key={c._id} value={c._id}>{c.name}</option>)}
+          </select>
+          <select className={field} value={sort} onChange={(e) => update({ sort: e.target.value })}>
+            <option value="">Newest</option>
+            <option value="price_asc">Price: low to high</option>
+            <option value="price_desc">Price: high to low</option>
+            <option value="name_asc">Name A-Z</option>
+          </select>
+          <input className={field} type="number" min="0" placeholder="Min price (₹)" value={minPrice}
+            onChange={(e) => update({ minPrice: e.target.value })} />
+          <input className={field} type="number" min="0" placeholder="Max price (₹)" value={maxPrice}
+            onChange={(e) => update({ maxPrice: e.target.value })} />
+          <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm">
+            <input type="checkbox" checked={inStock === 'true'}
+              onChange={(e) => update({ inStock: e.target.checked ? 'true' : '' })} />
+            In stock only
+          </label>
+          <div className="flex gap-2">
+            <button className="flex-1 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-indigo-700">
+              Search
+            </button>
+            <button type="button" onClick={clear}
+              className="flex-1 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold hover:bg-gray-50">
+              Clear
+            </button>
+          </div>
+        </div>
       </form>
 
       {loading ? (
         <Loader />
       ) : products.length === 0 ? (
-        <EmptyState message="No products match your search." />
+        <EmptyState message="No products match your search.">
+          <button onClick={clear} className="mt-4 rounded-full bg-indigo-600 px-6 py-2 text-sm font-semibold text-white">
+            Clear filters
+          </button>
+        </EmptyState>
       ) : (
         <>
-          <p className="mb-3 text-sm text-gray-500">{meta.total} products found</p>
-          <div className="grid grid-cols-1 gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <p className="mb-4 text-sm text-gray-500">
+            Showing <b className="text-gray-900">{products.length}</b> of {meta.total} products
+          </p>
+          <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
             {products.map((p) => (
               <ProductCard key={p._id} product={p} />
             ))}
