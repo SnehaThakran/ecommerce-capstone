@@ -17,7 +17,12 @@ import adminRoutes from './routes/adminRoutes.js';
 const app = express();
 
 app.use(helmet());
-app.use(cors({ origin: process.env.CLIENT_URL, credentials: true }));
+app.use(
+  cors({
+    origin: (process.env.CLIENT_URL || '').split(',').map((s) => s.trim()),
+    credentials: true,
+  })
+);
 app.use(express.json());
 app.use(morgan('dev'));
 
