@@ -18,7 +18,7 @@ const items = [
   ['Cotton T-Shirt', 499, 'Clothing', 'https://images.unsplash.com/photo-1632194978058-4f2f48bc68c2?q=80&w=1974&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'],
   ['Denim Jeans', 1499, 'Clothing', 'https://plus.unsplash.com/premium_photo-1674828601362-afb73c907ebe?q=80&w=1053&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'],
   ['Hooded Sweatshirt', 1199, 'Clothing', 'https://images.unsplash.com/photo-1581655353466-d5ad6765dd37?q=80&w=2070&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'],
-  ['Running Shoes', 2299, 'Clothing', 'https://plus.unsplash.com/premium_photo-1682435561654-20d84cef00eb?q=80&w=1918&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'],
+  ['Running Shoes', 2299, 'Clothing', 'https://hips.hearstapps.com/hmg-prod/images/mhl-trail-run-lead-1092-1-6837c9bfd4c1a.jpg?crop=0.668xw:1.00xh;0.0719xw,0&resize=640:*'],
   ['JavaScript Handbook', 599, 'Books', 'https://images.unsplash.com/photo-1613253932202-686cbcd993b0?q=80&w=1480&auto=format&fit=crop&ixlib=rb-4.1.0&ixid=NHwxMjA3fDA%3D'],
   ['Learning React', 799, 'Books', 'https://lunex.in/cdn/shop/files/React.js.jpg?v=1757870981&width=1946'],
   ['Node.js in Practice', 699, 'Books', 'https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcS7_d4M_CmZ7S5Xmc9yXwtGx5s-96vZmoZEjwJE4bODEw&s=10'],
