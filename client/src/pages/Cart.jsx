@@ -50,7 +50,7 @@ export default function Cart() {
   if (!cart || cart.items.length === 0) {
     return (
       <EmptyState message="Your cart is empty.">
-        <Link to="/products" className="mt-5 inline-block rounded-full bg-gradient-to-r from-indigo-600 to-fuchsia-600 px-7 py-3 font-bold text-white shadow-lg">
+        <Link to="/products" className="mt-6 inline-block rounded-full bg-ink px-7 py-3 text-sm font-semibold text-cream hover:bg-forest">
           Browse products
         </Link>
       </EmptyState>
@@ -61,50 +61,54 @@ export default function Cart() {
 
   return (
     <div className="fade-up">
-      <h1 className="mb-6 text-3xl font-black">Your cart <span className="text-lg font-semibold text-gray-400">({cart.items.length} items)</span></h1>
-      <div className="grid gap-8 lg:grid-cols-3">
+      <p className="text-xs font-semibold uppercase tracking-[0.25em] text-clay">Your bag</p>
+      <h1 className="mb-8 mt-2 font-display text-5xl font-semibold">
+        Cart <span className="text-2xl italic text-ink/40">({cart.items.length})</span>
+      </h1>
+
+      <div className="grid gap-10 lg:grid-cols-3">
         <div className="space-y-4 lg:col-span-2">
           {cart.items.map((item) => (
-            <div key={item._id} className="flex flex-wrap items-center gap-4 rounded-3xl bg-white p-4 shadow-sm ring-1 ring-gray-100 transition hover:shadow-md">
-              <img src={item.product.images?.[0]} alt={item.product.name} className="h-24 w-24 rounded-2xl object-cover" />
+            <div key={item._id} className="flex flex-wrap items-center gap-5 rounded-3xl border border-sand bg-white/60 p-4">
+              <img src={item.product.images?.[0]} alt={item.product.name} className="h-28 w-24 rounded-2xl object-cover" />
               <div className="min-w-[140px] flex-1">
-                <Link to={`/products/${item.product._id}`} className="font-bold hover:text-indigo-600">
+                <Link to={`/products/${item.product._id}`} className="font-display text-xl font-semibold hover:text-forest">
                   {item.product.name}
                 </Link>
-                {item.variant?.size && <p className="text-xs text-gray-500">{item.variant.size} / {item.variant.color}</p>}
-                <p className="mt-1 text-sm text-gray-500">₹{item.product.price} each</p>
+                {item.variant?.size && <p className="text-xs text-ink/50">{item.variant.size} / {item.variant.color}</p>}
+                <p className="mt-1 text-sm text-ink/55">₹{item.product.price} each</p>
               </div>
-              <div className="flex items-center rounded-full border border-gray-200">
+              <div className="flex items-center rounded-full border border-ink/20">
                 <button onClick={() => changeQty(item, item.quantity - 1)} disabled={item.quantity <= 1}
-                  className="h-9 w-9 text-lg hover:text-indigo-600 disabled:opacity-30">−</button>
-                <span className="w-7 text-center font-bold">{item.quantity}</span>
+                  className="h-10 w-10 text-lg hover:text-clay disabled:opacity-30">−</button>
+                <span className="w-7 text-center font-semibold">{item.quantity}</span>
                 <button onClick={() => changeQty(item, item.quantity + 1)}
-                  className="h-9 w-9 text-lg hover:text-indigo-600">+</button>
+                  className="h-10 w-10 text-lg hover:text-clay">+</button>
               </div>
-              <p className="w-24 text-right text-lg font-extrabold">₹{item.product.price * item.quantity}</p>
-              <button onClick={() => setRemoveId(item._id)} className="rounded-full p-2 text-red-500 hover:bg-red-50" aria-label="Remove">
-                🗑️
+              <p className="w-24 text-right font-display text-xl font-semibold">₹{item.product.price * item.quantity}</p>
+              <button onClick={() => setRemoveId(item._id)} className="text-sm text-clay underline underline-offset-4">
+                Remove
               </button>
             </div>
           ))}
         </div>
 
-        <div className="h-fit rounded-3xl bg-white p-6 shadow-sm ring-1 ring-gray-100 lg:sticky lg:top-24">
-          <h2 className="text-xl font-bold">Order summary</h2>
-          <div className="mt-4 space-y-2 text-sm">
-            <div className="flex justify-between"><span className="text-gray-500">Subtotal</span><span>₹{cart.subtotal}</span></div>
-            <div className="flex justify-between"><span className="text-gray-500">Shipping</span><span>{shipping === 0 ? 'Free' : `₹${shipping}`}</span></div>
+        <div className="h-fit rounded-3xl bg-forest p-7 text-cream lg:sticky lg:top-24">
+          <h2 className="font-display text-2xl font-semibold">Order summary</h2>
+          <div className="mt-5 space-y-3 text-sm">
+            <div className="flex justify-between"><span className="text-cream/70">Subtotal</span><span>₹{cart.subtotal}</span></div>
+            <div className="flex justify-between"><span className="text-cream/70">Shipping</span><span>{shipping === 0 ? 'Free' : `₹${shipping}`}</span></div>
           </div>
           {shipping > 0 && (
-            <p className="mt-3 rounded-xl bg-amber-50 p-3 text-xs text-amber-700">
+            <p className="mt-4 rounded-xl bg-cream/10 p-3 text-xs">
               Add ₹{999 - cart.subtotal + 1} more for free delivery.
             </p>
           )}
           <Link to="/checkout"
-            className="mt-5 block rounded-full bg-gradient-to-r from-indigo-600 to-fuchsia-600 py-3.5 text-center font-bold text-white shadow-lg transition hover:opacity-90">
+            className="mt-6 block rounded-full bg-cream py-3.5 text-center text-sm font-semibold text-forest transition hover:-translate-y-0.5">
             Proceed to checkout →
           </Link>
-          <p className="mt-3 text-center text-xs text-gray-400">Tax is added at checkout.</p>
+          <p className="mt-3 text-center text-xs text-cream/50">Tax is added at checkout.</p>
         </div>
       </div>
 

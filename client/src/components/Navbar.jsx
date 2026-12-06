@@ -14,34 +14,31 @@ export default function Navbar() {
   };
 
   const link = ({ isActive }) =>
-    `block whitespace-nowrap rounded-full px-4 py-2 text-sm font-semibold transition ${
-      isActive ? 'bg-indigo-600 text-white shadow' : 'text-gray-600 hover:bg-indigo-50 hover:text-indigo-700'
+    `block whitespace-nowrap px-3 py-2 text-sm font-medium transition ${
+      isActive ? 'text-forest underline decoration-clay decoration-2 underline-offset-8' : 'text-ink/70 hover:text-ink'
     }`;
   const close = () => setOpen(false);
 
   return (
-    <nav className="sticky top-0 z-40 border-b border-gray-100 bg-white/80 backdrop-blur-lg">
-      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-3">
-        <Link to="/" className="flex items-center gap-2 text-xl font-black tracking-tight text-gray-900">
-          <span className="flex h-9 w-9 items-center justify-center rounded-xl bg-gradient-to-br from-indigo-600 to-fuchsia-600 text-white shadow-md">
-            S
-          </span>
-          Shop<span className="text-indigo-600">Easy</span>
+    <nav className="sticky top-0 z-40 border-b border-sand bg-cream/85 backdrop-blur-md">
+      <div className="mx-auto flex max-w-6xl items-center justify-between px-4 py-4">
+        <Link to="/" className="font-display text-2xl font-semibold tracking-tight text-forest">
+          Shop<span className="italic text-clay">Easy</span>
         </Link>
 
-        <button className="rounded-lg p-2 text-2xl md:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
+        <button className="p-2 text-2xl md:hidden" onClick={() => setOpen(!open)} aria-label="Menu">
           {open ? '✕' : '☰'}
         </button>
 
         <div
-          className={`${open ? 'block' : 'hidden'} absolute left-0 top-full w-full space-y-1 border-b bg-white p-3 shadow-xl md:static md:flex md:w-auto md:items-center md:gap-1 md:space-y-0 md:border-0 md:bg-transparent md:p-0 md:shadow-none`}
+          className={`${open ? 'block' : 'hidden'} absolute left-0 top-full w-full border-b border-sand bg-cream p-4 md:static md:flex md:w-auto md:items-center md:gap-2 md:border-0 md:bg-transparent md:p-0`}
         >
-          <NavLink to="/products" className={link} onClick={close}>Products</NavLink>
+          <NavLink to="/products" className={link} onClick={close}>Shop</NavLink>
           {user?.role === 'customer' && (
             <>
-              <NavLink to="/cart" className={link} onClick={close}>🛒 Cart</NavLink>
-              <NavLink to="/wishlist" className={link} onClick={close}>♡ Wishlist</NavLink>
-              <NavLink to="/orders" className={link} onClick={close}>My Orders</NavLink>
+              <NavLink to="/cart" className={link} onClick={close}>Cart</NavLink>
+              <NavLink to="/wishlist" className={link} onClick={close}>Wishlist</NavLink>
+              <NavLink to="/orders" className={link} onClick={close}>Orders</NavLink>
             </>
           )}
           {user?.role === 'admin' && (
@@ -49,15 +46,10 @@ export default function Navbar() {
           )}
           {user ? (
             <>
-              <NavLink to="/profile" className={link} onClick={close}>
-                <span className="mr-1 inline-flex h-6 w-6 items-center justify-center rounded-full bg-indigo-100 text-xs font-bold text-indigo-700">
-                  {user.name[0].toUpperCase()}
-                </span>
-                {user.name.split(' ')[0]}
-              </NavLink>
+              <NavLink to="/profile" className={link} onClick={close}>{user.name.split(' ')[0]}</NavLink>
               <button
                 onClick={handleLogout}
-                className="w-full rounded-full border border-gray-200 px-4 py-2 text-left text-sm font-semibold text-gray-700 hover:bg-gray-50 md:ml-1 md:w-auto"
+                className="mt-2 w-full rounded-full border border-ink/20 px-5 py-2 text-left text-sm font-medium hover:bg-ink hover:text-cream md:ml-2 md:mt-0 md:w-auto"
               >
                 Logout
               </button>
@@ -68,7 +60,7 @@ export default function Navbar() {
               <Link
                 to="/register"
                 onClick={close}
-                className="block rounded-full bg-gradient-to-r from-indigo-600 to-fuchsia-600 px-5 py-2 text-center text-sm font-bold text-white shadow-md hover:opacity-90 md:ml-1"
+                className="mt-2 block rounded-full bg-ink px-6 py-2.5 text-center text-sm font-medium text-cream transition hover:bg-forest md:ml-2 md:mt-0"
               >
                 Sign up
               </Link>

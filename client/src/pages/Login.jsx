@@ -36,46 +36,44 @@ export default function Login() {
   };
 
   const input =
-    'mt-1 w-full rounded-xl border border-gray-200 px-4 py-3 text-sm focus:border-indigo-500 focus:outline-none focus:ring-4 focus:ring-indigo-100';
+    'mt-1 w-full rounded-full border border-ink/15 bg-white/70 px-5 py-3 text-sm focus:border-forest focus:outline-none focus:ring-4 focus:ring-forest/10';
 
   return (
-    <div className="fade-up mx-auto mt-4 grid max-w-4xl overflow-hidden rounded-[2rem] bg-white shadow-2xl ring-1 ring-gray-100 md:grid-cols-2">
-      <div className="hidden bg-gradient-to-br from-indigo-700 via-violet-600 to-fuchsia-600 p-10 text-white md:flex md:flex-col md:justify-center">
-        <p className="text-5xl">🛍️</p>
-        <h2 className="mt-4 text-3xl font-black">Welcome back!</h2>
-        <p className="mt-3 text-indigo-100">Log in to see your cart, wishlist and orders.</p>
-        <ul className="mt-6 space-y-2 text-sm text-indigo-100">
-          <li>✓ Fast checkout</li>
-          <li>✓ Track every order</li>
-          <li>✓ Save your favourites</li>
-        </ul>
+    <div className="fade-up mx-auto grid max-w-4xl overflow-hidden rounded-[2rem] border border-sand bg-white/60 md:grid-cols-2">
+      <div className="hidden bg-forest p-12 text-cream md:flex md:flex-col md:justify-between">
+        <p className="font-display text-2xl font-semibold">Shop<span className="italic text-clay">Easy</span></p>
+        <div>
+          <h2 className="font-display text-4xl font-semibold leading-tight">Good to see you again.</h2>
+          <p className="mt-4 text-sm text-cream/70">Log in to see your cart, wishlist and orders.</p>
+        </div>
+        <p className="text-xs text-cream/50">Everyday things, beautifully chosen.</p>
       </div>
 
-      <div className="p-8 md:p-10">
-        <h1 className="text-3xl font-extrabold">Login</h1>
-        <p className="mt-1 text-sm text-gray-500">Enter your details to continue.</p>
-        <form onSubmit={submit} noValidate className="mt-6">
-          <label className="block text-sm font-semibold">
+      <div className="p-8 md:p-12">
+        <h1 className="font-display text-4xl font-semibold">Login</h1>
+        <p className="mt-1 text-sm text-ink/55">Enter your details to continue.</p>
+        <form onSubmit={submit} noValidate className="mt-8">
+          <label className="block text-sm font-medium">
             Email
             <input className={input} type="email" placeholder="you@example.com" value={form.email}
               onChange={(e) => setForm({ ...form, email: e.target.value })} />
           </label>
-          {errors.email && <p className="mt-1 text-sm text-red-600">{errors.email}</p>}
+          {errors.email && <p className="mt-1 text-sm text-clay">{errors.email}</p>}
 
-          <label className="mt-4 block text-sm font-semibold">
+          <label className="mt-4 block text-sm font-medium">
             Password
             <input className={input} type="password" placeholder="••••••" value={form.password}
               onChange={(e) => setForm({ ...form, password: e.target.value })} />
           </label>
-          {errors.password && <p className="mt-1 text-sm text-red-600">{errors.password}</p>}
+          {errors.password && <p className="mt-1 text-sm text-clay">{errors.password}</p>}
 
           <button disabled={busy}
-            className="mt-6 w-full rounded-full bg-gradient-to-r from-indigo-600 to-fuchsia-600 py-3.5 font-bold text-white shadow-lg hover:opacity-90 disabled:opacity-60">
+            className="mt-8 w-full rounded-full bg-ink py-3.5 text-sm font-semibold text-cream transition hover:bg-forest disabled:opacity-60">
             {busy ? 'Signing in...' : 'Login'}
           </button>
         </form>
-        <p className="mt-6 text-center text-sm text-gray-600">
-          New here? <Link to="/register" className="font-bold text-indigo-600">Create an account</Link>
+        <p className="mt-6 text-center text-sm text-ink/60">
+          New here? <Link to="/register" className="font-semibold text-forest underline underline-offset-4">Create an account</Link>
         </p>
       </div>
     </div>

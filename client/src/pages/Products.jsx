@@ -55,13 +55,14 @@ export default function Products() {
   };
 
   const field =
-    'w-full rounded-xl border border-gray-200 bg-white px-4 py-2.5 text-sm focus:border-indigo-500 focus:outline-none focus:ring-2 focus:ring-indigo-100';
+    'w-full rounded-full border border-ink/15 bg-white/70 px-5 py-3 text-sm focus:border-forest focus:outline-none focus:ring-4 focus:ring-forest/10';
 
   return (
     <div>
-      <div className="mb-6 rounded-3xl bg-gradient-to-r from-indigo-600 to-fuchsia-600 px-8 py-8 text-white shadow-lg">
-        <h1 className="text-3xl font-black">All products</h1>
-        <p className="mt-1 text-indigo-100">Find exactly what you are looking for.</p>
+      <div className="mb-8 border-b border-sand pb-8">
+        <p className="text-xs font-semibold uppercase tracking-[0.25em] text-clay">Collection</p>
+        <h1 className="mt-2 font-display text-5xl font-semibold">All products</h1>
+        <p className="mt-2 text-ink/60">Find exactly what you are looking for.</p>
       </div>
 
       <form
@@ -69,39 +70,37 @@ export default function Products() {
           e.preventDefault();
           update({ keyword: keyword.trim() });
         }}
-        className="mb-8 rounded-3xl bg-white p-5 shadow-sm ring-1 ring-gray-100"
+        className="mb-10 grid gap-3 sm:grid-cols-2 lg:grid-cols-4"
       >
-        <div className="grid gap-3 sm:grid-cols-2 lg:grid-cols-4">
-          <input className={`${field} lg:col-span-2`} placeholder="🔍  Search products..." value={keyword}
-            onChange={(e) => setKeyword(e.target.value)} />
-          <select className={field} value={category} onChange={(e) => update({ category: e.target.value })}>
-            <option value="">All categories</option>
-            {categories.map((c) => <option key={c._id} value={c._id}>{c.name}</option>)}
-          </select>
-          <select className={field} value={sort} onChange={(e) => update({ sort: e.target.value })}>
-            <option value="">Newest</option>
-            <option value="price_asc">Price: low to high</option>
-            <option value="price_desc">Price: high to low</option>
-            <option value="name_asc">Name A-Z</option>
-          </select>
-          <input className={field} type="number" min="0" placeholder="Min price (₹)" value={minPrice}
-            onChange={(e) => update({ minPrice: e.target.value })} />
-          <input className={field} type="number" min="0" placeholder="Max price (₹)" value={maxPrice}
-            onChange={(e) => update({ maxPrice: e.target.value })} />
-          <label className="flex cursor-pointer items-center gap-2 rounded-xl border border-gray-200 px-4 py-2.5 text-sm">
-            <input type="checkbox" checked={inStock === 'true'}
-              onChange={(e) => update({ inStock: e.target.checked ? 'true' : '' })} />
-            In stock only
-          </label>
-          <div className="flex gap-2">
-            <button className="flex-1 rounded-xl bg-indigo-600 px-4 py-2.5 text-sm font-bold text-white hover:bg-indigo-700">
-              Search
-            </button>
-            <button type="button" onClick={clear}
-              className="flex-1 rounded-xl border border-gray-200 px-4 py-2.5 text-sm font-semibold hover:bg-gray-50">
-              Clear
-            </button>
-          </div>
+        <input className={`${field} lg:col-span-2`} placeholder="Search products..." value={keyword}
+          onChange={(e) => setKeyword(e.target.value)} />
+        <select className={field} value={category} onChange={(e) => update({ category: e.target.value })}>
+          <option value="">All categories</option>
+          {categories.map((c) => <option key={c._id} value={c._id}>{c.name}</option>)}
+        </select>
+        <select className={field} value={sort} onChange={(e) => update({ sort: e.target.value })}>
+          <option value="">Newest</option>
+          <option value="price_asc">Price: low to high</option>
+          <option value="price_desc">Price: high to low</option>
+          <option value="name_asc">Name A-Z</option>
+        </select>
+        <input className={field} type="number" min="0" placeholder="Min price (₹)" value={minPrice}
+          onChange={(e) => update({ minPrice: e.target.value })} />
+        <input className={field} type="number" min="0" placeholder="Max price (₹)" value={maxPrice}
+          onChange={(e) => update({ maxPrice: e.target.value })} />
+        <label className="flex cursor-pointer items-center gap-2 rounded-full border border-ink/15 bg-white/70 px-5 py-3 text-sm">
+          <input type="checkbox" className="accent-forest" checked={inStock === 'true'}
+            onChange={(e) => update({ inStock: e.target.checked ? 'true' : '' })} />
+          In stock only
+        </label>
+        <div className="flex gap-2">
+          <button className="flex-1 rounded-full bg-ink px-4 py-3 text-sm font-semibold text-cream hover:bg-forest">
+            Search
+          </button>
+          <button type="button" onClick={clear}
+            className="flex-1 rounded-full border border-ink/20 px-4 py-3 text-sm font-medium hover:bg-sand">
+            Clear
+          </button>
         </div>
       </form>
 
@@ -109,16 +108,16 @@ export default function Products() {
         <Loader />
       ) : products.length === 0 ? (
         <EmptyState message="No products match your search.">
-          <button onClick={clear} className="mt-4 rounded-full bg-indigo-600 px-6 py-2 text-sm font-semibold text-white">
+          <button onClick={clear} className="mt-5 rounded-full bg-ink px-6 py-2.5 text-sm font-semibold text-cream">
             Clear filters
           </button>
         </EmptyState>
       ) : (
         <>
-          <p className="mb-4 text-sm text-gray-500">
-            Showing <b className="text-gray-900">{products.length}</b> of {meta.total} products
+          <p className="mb-6 text-sm text-ink/55">
+            Showing {products.length} of {meta.total} products
           </p>
-          <div className="grid grid-cols-2 gap-5 lg:grid-cols-4">
+          <div className="grid grid-cols-2 gap-x-5 gap-y-10 lg:grid-cols-4">
             {products.map((p) => (
               <ProductCard key={p._id} product={p} />
             ))}

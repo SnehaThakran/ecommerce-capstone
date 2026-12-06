@@ -1,8 +1,8 @@
 export default function Loader() {
   return (
-    <div className="flex flex-col items-center justify-center gap-3 py-20">
-      <div className="h-12 w-12 animate-spin rounded-full border-4 border-indigo-100 border-t-indigo-600" />
-      <p className="text-sm text-gray-400">Loading...</p>
+    <div className="flex flex-col items-center justify-center gap-3 py-24">
+      <div className="h-10 w-10 animate-spin rounded-full border-2 border-sand border-t-forest" />
+      <p className="font-display text-sm italic text-ink/50">Loading...</p>
     </div>
   );
 }
